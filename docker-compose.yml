@@ -6,3 +6,12 @@ services:
     volumes:
       - ./site:/usr/share/nginx/html:ro
     restart: unless-stopped
+
+  # phone-sized storefront, same triggers; see mobile/README.md
+  mobile:
+    build:
+      context: .
+      dockerfile: mobile/Dockerfile
+    ports:
+      - "8097:80"
+    restart: unless-stopped

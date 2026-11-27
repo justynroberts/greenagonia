@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<!-- MIT License - Copyright (c) fintonlabs.com -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b100d">
+<meta name="referrer" content="no-referrer">
+<title>Greenagonia — Gear for a Greener Wild</title>
+<meta name="description" content="Sustainable outdoor gear, built to outlast the trail.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mobile.css?v=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230b100d'/><path d='M16 3 L26 22 H20 L24 29 H8 L12 22 H6 Z' fill='%23d6f04f'/></svg>">
+</head>
+<body>
+
+<header class="top">
+  <button class="brand" id="brand" type="button" title="Double-tap to set the PagerDuty key">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 L26 22 H20 L24 29 H8 L12 22 H6 Z" fill="currentColor"/></svg>
+    <span>Greenagonia</span>
+  </button>
+  <span class="top__note">Free shipping</span>
+  <button class="iconbtn" id="info-btn" type="button" aria-label="About this app" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5M12 8h.01"/></svg>
+  </button>
+</header>
+
+<main>
+  <section class="lead" id="lead" aria-label="Featured product"></section>
+
+  <section class="gear" aria-labelledby="gear-title">
+    <div class="rule">
+      <h2 id="gear-title">The collection</h2>
+      <span id="gear-count"></span>
+    </div>
+    <ul class="gear__list" id="gear-list"></ul>
+  </section>
+
+  <footer class="foot">
+    <button class="foot__brand" id="foot-brand" type="button">Greenagonia Outfitters</button>
+    <p>Built to outlast the trail. Every order plants three trees.</p>
+    <p><button class="link" id="ops-link" type="button">Operations console</button></p>
+  </footer>
+</main>
+
+<div class="status" id="status" role="status" aria-live="polite"></div>
+
+<div class="bar">
+  <div class="bar__sum">
+    <span class="label" id="bar-count">Pack is empty</span>
+    <strong id="bar-total">$0.00</strong>
+  </div>
+  <button class="btn btn--primary" id="checkout-btn" type="button">Checkout</button>
+</div>
+
+<!-- ============ checkout ============ -->
+<dialog class="sheet" id="checkout" aria-labelledby="checkout-title">
+  <div class="sheet__head">
+    <div>
+      <h2 id="checkout-title">Checkout</h2>
+      <span class="label">Order <span id="order-id"></span></span>
+    </div>
+    <button class="iconbtn" type="button" data-close aria-label="Close checkout">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="sheet__body">
+    <form id="checkout-form" autocomplete="off" novalidate>
+      <div id="step-form">
+        <label class="field">Full name
+          <input type="text" id="cust-name" value="Alex Rivers" required>
+        </label>
+        <label class="field">Email
+          <input type="email" id="cust-email" value="alex@example.com" inputmode="email" required>
+        </label>
+        <div class="field-row">
+          <label class="field">Card number
+            <input type="text" id="cust-card" value="4242 4242 4242 4242" inputmode="numeric" maxlength="19" required>
+          </label>
+          <label class="field">Expiry
+            <input type="text" id="cust-exp" value="12/28" inputmode="numeric" maxlength="5" required>
+          </label>
+          <label class="field">CVC
+            <input type="text" id="cust-cvc" value="424" inputmode="numeric" maxlength="4" required>
+          </label>
+        </div>
+        <div class="summary" id="summary"></div>
+      </div>
+
+      <div id="step-route" hidden>
+        <p class="label" id="route-title">Processing your order</p>
+        <ol class="route" id="route">
+          <li data-step="validate"><span class="route__name">Validating cart</span><span class="route__time"></span></li>
+          <li data-step="inventory"><span class="route__name">Reserving inventory</span><span class="route__time"></span></li>
+          <li data-step="payment"><span class="route__name">Charging payment</span><span class="route__time"></span></li>
+          <li data-step="order"><span class="route__name">Creating order</span><span class="route__time"></span></li>
+          <li data-step="confirm"><span class="route__name">Sending confirmation</span><span class="route__time"></span></li>
+        </ol>
+
+        <div class="result" id="result-ok" hidden>
+          <h3>Order confirmed</h3>
+          <p>Order <span id="ok-order-id"></span> is on its way. Three trees will be planted in your name.</p>
+        </div>
+
+        <div class="result result--fail" id="result-fail" hidden>
+          <h3>Checkout failed</h3>
+          <p id="fail-message"></p>
+          <pre class="meta" id="fail-meta"></pre>
+          <p class="pdnote" id="fail-pd" hidden></p>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <div class="sheet__foot">
+    <button class="btn btn--primary btn--block" id="pay-btn" type="submit" form="checkout-form">Pay <span id="pay-amount"></span></button>
+    <button class="btn btn--primary btn--block" id="done-btn" type="button" hidden>Keep exploring</button>
+    <div class="btn-pair" id="fail-actions" hidden>
+      <button class="btn btn--primary" id="retry-btn" type="button">Try again</button>
+      <button class="btn" type="button" data-close>Back to shop</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- ============ operations console ============ -->
+<dialog class="sheet" id="ops" aria-labelledby="ops-title">
+  <div class="sheet__head">
+    <div>
+      <h2 id="ops-title">Operations console</h2>
+      <span class="label" id="pd-status">No key configured</span>
+    </div>
+    <button class="iconbtn" type="button" data-close aria-label="Close console">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="sheet__body">
+    <section class="ops__sec" aria-labelledby="sc-title">
+      <div class="rule"><h3 id="sc-title">Scenario</h3><span id="sc-name"></span></div>
+      <p class="ops__impact" id="sc-impact">Loading scenario…</p>
+      <div class="btn-pair">
+        <button class="btn btn--primary" id="pd-fire" type="button">Fire now</button>
+        <button class="btn" id="pd-resolve" type="button">Resolve all <span id="incident-count">0</span></button>
+      </div>
+      <ol class="cascade" id="cascade" aria-label="Alert cascade"></ol>
+    </section>
+
+    <section class="ops__sec" aria-labelledby="keys-title">
+      <div class="rule"><h3 id="keys-title">PagerDuty keys</h3><span>stored in this browser</span></div>
+      <label class="field">Events API v2 routing key
+        <input type="password" id="pd-routing-key" placeholder="32-character integration key" autocomplete="off" autocapitalize="off" spellcheck="false">
+      </label>
+      <label class="field">Change event key, GitHub deploys
+        <input type="password" id="pd-change-key" placeholder="service integration key" autocomplete="off" autocapitalize="off" spellcheck="false">
+      </label>
+      <label class="field">Change event key, LaunchDarkly flags
+        <input type="password" id="pd-ld-key" placeholder="service integration key" autocomplete="off" autocapitalize="off" spellcheck="false">
+      </label>
+      <div class="btn-pair">
+        <button class="btn" id="pd-test" type="button">Send test alert</button>
+        <button class="btn" id="pd-clear" type="button">Remove keys</button>
+      </div>
+    </section>
+
+    <section class="ops__sec" aria-labelledby="log-title">
+      <div class="rule"><h3 id="log-title">Event log</h3><button class="link" id="log-clear" type="button">Clear</button></div>
+      <ol class="log" id="log"><li class="log__empty">No events dispatched yet</li></ol>
+    </section>
+  </div>
+</dialog>
+
+<!-- ============ first-run key prompt ============ -->
+<dialog class="sheet sheet--short" id="keyprompt" aria-labelledby="key-title">
+  <div class="sheet__head">
+    <div>
+      <h2 id="key-title">Connect PagerDuty</h2>
+      <span class="label">Stored only in this browser</span>
+    </div>
+    <button class="iconbtn" type="button" data-close aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <form class="sheet__body" id="key-form">
+    <p>Paste an Events API v2 routing key so a failed checkout pages the on-call. Opening your <code>?pdkey=</code> link does this for you.</p>
+    <label class="field">Routing key
+      <input type="text" id="key-input" placeholder="32-character integration key" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </label>
+    <div class="btn-pair">
+      <button class="btn btn--primary" type="submit">Save key</button>
+      <button class="btn" type="button" id="key-skip">Not now</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- ============ about ============ -->
+<dialog class="sheet sheet--short" id="about" aria-labelledby="about-title">
+  <div class="sheet__head">
+    <div>
+      <h2 id="about-title">Greenagonia mobile</h2>
+      <span class="label">PagerDuty demo storefront</span>
+    </div>
+    <button class="iconbtn" type="button" data-close aria-label="Close" autofocus>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="sheet__body">
+    <p>A simulated shop. No orders are placed and no cards are charged. A failed checkout sends synthetic alerts to the PagerDuty account whose key is saved in this browser.</p>
+    <p>Made by <a href="https://fintonlabs.com" target="_blank" rel="noopener">FintonLabs</a></p>
+  </div>
+</dialog>
+
+<script src="products.js?v=1"></script>
+<script src="mobile.js?v=1"></script>
+</body>
+</html>
