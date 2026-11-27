@@ -33,3 +33,10 @@ Screenshots at 390px are kept locally in `design/moodboard/` (not committed: thi
 
 Common to all: one family, edge-to-edge imagery, actions at the bottom of the screen. Not copied:
 their photography-led heroes, carousels and consent overlays.
+
+## Graphics carried over from `site/`
+
+The mountain range (hero) and the "Our story" illustration are the desktop storefront's own SVGs,
+inlined unchanged apart from the story panel's rounded corners. They keep their original greens and
+amber sun, so illustration is the one place colour goes beyond the single accent. Product art and
+the tree mark were already shared.

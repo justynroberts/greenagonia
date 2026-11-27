@@ -475,7 +475,7 @@ const Shop = {
       el("div", { class: "lead__art", html: lead.art }),
       el("div", { class: "lead__body" },
         el("span", { class: "lead__badge" }, `${lead.badge || "Featured"} · ${lead.category}`),
-        el("h1", { class: "lead__name" }, lead.name),
+        el("h2", { class: "lead__name" }, lead.name),
         el("span", { class: "lead__price" }, `$${lead.price}`),
         el("p", { class: "lead__desc" }, lead.desc)));
 

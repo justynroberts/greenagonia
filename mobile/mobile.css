@@ -76,6 +76,22 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .iconbtn svg { width: 20px; height: 20px; }
 .iconbtn:active { color: var(--ink); }
 
+/* ---------- hero: the desktop storefront's mountain range ---------- */
+.hero { position: relative; height: 232px; overflow: hidden; background: var(--bg-2); border-bottom: 1px solid var(--line); }
+.hero__mountains { position: absolute; left: 0; bottom: 0; width: 100%; height: 72%; }
+.hero__copy { position: relative; z-index: 1; display: grid; gap: 8px; padding: 24px var(--pad) 0; max-width: 20ch; }
+.hero__copy .label { color: var(--accent); white-space: nowrap; }
+.hero h1 { font-size: 28px; line-height: 32px; font-stretch: 108%; letter-spacing: -0.02em; }
+
+/* ---------- story ---------- */
+.story__art { display: block; width: 100%; aspect-ratio: 1 / 1; }
+.story__copy { padding: 24px var(--pad) 8px; }
+.story__copy h3 { font-size: 28px; line-height: 32px; font-stretch: 108%; letter-spacing: -0.02em; margin-bottom: 8px; }
+.story__copy p { color: var(--ink-2); max-width: 36ch; }
+.story__copy ul { list-style: none; margin-top: 16px; border-top: 1px solid var(--line); }
+.story__copy li { padding: 8px 0; border-bottom: 1px solid var(--line); color: var(--ink-2); }
+.story__copy strong { color: var(--ink); }
+
 /* ---------- lead product ---------- */
 .lead__art { display: block; aspect-ratio: 5 / 3; overflow: hidden; background: var(--bg-2); }
 .lead__art svg { display: block; width: 100%; height: 100%; }
